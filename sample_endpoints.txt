@@ -1,0 +1,347 @@
+curl -X POST http://localhost:8000/user/send-otp \
+     -H "Content-Type: application/json" \
+     -d '{
+       "email": "registered_user@example.com"
+     }'
+
+
+---------
+
+{
+    "message": "OTP sent successfully"
+}
+
+--------------------------------------------
+
+curl -X POST http://localhost:8000/user/validate-otp \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "registered_user@example.com",
+           "otp": 123456
+         }'
+
+----
+
+{
+    "auth_token": "59e69169721a64ed700231b26c0dcda8",
+    "role": "cashier"
+}
+
+
+-------------------
+
+curl -X POST http://localhost:8000/inventory/add-product \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "product_name": "Laptop",
+           "quantity": 10,
+           "cost_price": 50000,
+           "selling_price": 55000
+         }'
+
+----
+
+{
+  "message": "Product added successfully",
+  "product_id": 1
+}
+
+
+---------------------------
+
+curl -X POST http://localhost:8000/inventory/refill \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "product_id": 1,
+           "refill_quantity": 5
+         }'
+
+----
+
+{
+  "message": "Inventory refilled successfully"
+}
+
+---------------------------------
+
+curl -X POST http://localhost:8000/inventory/fetch-products \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef"
+         }'
+
+------
+
+// for admin
+
+{
+  "products": [
+    {
+      "product_id": 1,
+      "product_name": "Laptop",
+      "available_quantity": 10,
+      "selling_price": 55000,
+      "cost_price": 50000
+    },
+    {
+      "product_id": 2,
+      "product_name": "Mouse",
+      "available_quantity": 50,
+      "selling_price": 500,
+      "cost_price": 300
+    }
+  ]
+}
+
+----
+
+// for cashier
+
+{
+  "products": [
+    {
+      "product_id": 1,
+      "product_name": "Laptop",
+      "available_quantity": 10,
+      "selling_price": 55000
+    },
+    {
+      "product_id": 2,
+      "product_name": "Mouse",
+      "available_quantity": 50,
+      "selling_price": 500
+    }
+  ]
+}
+
+-------------------------------------
+
+curl -X POST http://localhost:8000/inventory/sell \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwal2309@gmail.com",
+           "auth_token": "fedcba0987654321fedcba0987654321",
+           "items": [
+             { "product_id": 1, "quantity": 2 },
+             { "product_id": 2, "quantity": 3 }
+           ]
+         }'
+
+--------
+
+{
+  "bill_amount": 111500
+}
+
+------------------------------------------------------
+
+curl -X POST http://localhost:8000/user/add-user \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "name": "Priya",
+           "new_email": "priya@example.com",
+           "role": "cashier"
+         }'
+
+------
+
+{
+  "message": "User added successfully",
+  "user_id": 3
+}
+
+----------------------------------------
+
+curl -X POST http://localhost:8000/reports/sales-revenue \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "start_date": "2025-06-01",
+           "end_date":   "2025-06-03"
+         }'
+
+---
+
+{
+  "data": [
+    { "date": "2025-06-01", "value": 200000 },
+    { "date": "2025-06-02", "value": 150000 },
+    { "date": "2025-06-03", "value": 180000 }
+  ]
+}
+
+--------------
+
+curl -X POST http://localhost:8000/reports/purchase-cost \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "start_date": "2025-06-01",
+           "end_date":   "2025-06-03"
+         }'
+
+----
+
+{
+  "data": [
+    { "date": "2025-06-01", "value":  80000 },
+    { "date": "2025-06-02", "value":  60000 },
+    { "date": "2025-06-03", "value":  90000 }
+  ]
+}
+
+
+---------------
+
+curl -X POST http://localhost:8000/reports/gross-profit \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "start_date": "2025-06-01",
+           "end_date":   "2025-06-03"
+         }'
+
+----
+
+{
+  "data": [
+    { "date": "2025-06-01", "value": 120000 },  // 200000 − 80000
+    { "date": "2025-06-02", "value":  90000 },  // 150000 − 60000
+    { "date": "2025-06-03", "value":  90000 }   // 180000 − 90000
+  ]
+}
+
+-------------------
+
+curl -X POST http://localhost:8000/reports/association \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "start_date": "2025-06-01",
+           "end_date":   "2025-06-30",
+           "product_id": 1,
+           "confidence": 80
+         }'
+
+-----
+
+{
+  "recommendations": [
+    {
+      "product_id": 2,
+      "product_name": "Mouse",
+      "confidence": 0.85
+    },
+    {
+      "product_id": 5,
+      "product_name": "USB Cable",
+      "confidence": 0.80
+    }
+  ]
+}
+
+------------------
+
+curl -X POST http://localhost:8000/reports/transaction-dates \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef"
+         }'
+
+----
+
+{
+  "start_date": "2025-05-01",
+  "end_date":   "2025-06-30"
+}
+
+------------------------------
+
+curl -X POST http://localhost:8000/inventory/refill-suggestions \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "alikagarwala@gmail.com",
+           "auth_token": "1234567890abcdef1234567890abcdef",
+           "threshold": 10
+         }'
+
+-----
+
+{
+  "suggestions": [
+    {
+      "product_id": 3,
+      "product_name": "Keyboard",
+      "available_quantity": 8
+    },
+    {
+      "product_id": 5,
+      "product_name": "USB Cable",
+      "available_quantity": 10
+    }
+  ]
+}
+
+----------------------------------------
+
+curl -X POST http://localhost:8000/reports/view-transactions \
+     -H "Content-Type: application/json" \
+     -d '{
+           "email": "admin@example.com",
+           "auth_token": "32-char-hex-token-abcdef1234567890",
+           "start_date": "2025-06-01",
+           "end_date":   "2025-06-01"
+         }'
+
+----
+
+{
+  "transactions": [
+    {
+      "timestamp": "2025-06-01T10:15:23",
+      "items": [
+        {
+          "product_id": 1,
+          "product_name": "Laptop",
+          "money_status": "in",
+          "quantity": 2,
+          "amount": 55000
+        },
+        {
+          "product_id": 3,
+          "product_name": "Keyboard",
+          "money_status": "in",
+          "quantity": 1,
+          "amount": 1200
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-06-01T14:45:10",
+      "items": [
+        {
+          "product_id": 2,
+          "product_name": "Mouse",
+          "money_status": "in",
+          "quantity": 3,
+          "amount": 500
+        }
+      ]
+    }
+    // …more groups…
+  ]
+}
+
+---------------------------
